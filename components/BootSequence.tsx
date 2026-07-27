@@ -30,25 +30,14 @@ export function BootSequence({ onComplete }: { onComplete: () => void }) {
   const finish = () => {
     if (finished.current) return;
     finished.current = true;
-    try {
-      sessionStorage.setItem(SESSION_KEY, '1');
-    } catch {
-      // sessionStorage can throw in locked-down/private browsing contexts —
-      // the boot sequence just replays next time, which is harmless.
-    }
+    // Removed sessionStorage logic to make animation play every time
     setActive(false);
     onComplete();
   };
 
   useEffect(() => {
-    let alreadyPlayed = false;
-    try {
-      alreadyPlayed = sessionStorage.getItem(SESSION_KEY) === '1';
-    } catch {
-      alreadyPlayed = false;
-    }
-
-    if (alreadyPlayed || prefersReducedMotion) {
+    // Always skip the check - play animation on every page load
+    if (prefersReducedMotion) {
       finish();
       return;
     }
