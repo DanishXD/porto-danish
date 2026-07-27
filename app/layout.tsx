@@ -3,7 +3,7 @@ import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
 import './globals.css';
 import { EasterEgg } from '@/components/EasterEgg';
 import { profile } from '@/lib/data';
-import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 const mono = IBM_Plex_Mono({
   subsets: ['latin'],
@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <EasterEgg />
         {children}
-        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
