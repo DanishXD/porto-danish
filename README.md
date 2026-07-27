@@ -10,25 +10,6 @@ A workstation-style personal portfolio for Danish Hafid Wibisono, an AI student 
 - Framer Motion
 - GSAP with ScrollTrigger
 
-## Quick Start
-
-```bash
-npm install
-npm run dev
-```
-
-Open `http://localhost:3000`.
-
-## Commands
-
-```bash
-npm run dev
-npm run lint
-npx tsc --noEmit
-npm run build
-npm run start
-```
-
 ## Content
 
 Portfolio content lives in `lib/data.ts`. Values marked `PLACEHOLDER` are intentionally unresolved and must not be treated as verified information. This includes contact links, status copy, statistics, and the static market data retained for possible future use.
