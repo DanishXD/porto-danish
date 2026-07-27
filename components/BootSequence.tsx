@@ -30,23 +30,31 @@ export function BootSequence({ onComplete }: { onComplete: () => void }) {
   const finish = () => {
     if (finished.current) return;
     finished.current = true;
-    // Removed sessionStorage logic to make animation play every time
+    try {
+      sessionStorage.setItem(SESSION_KEY, '1');
+    } catch {
+      // sessionStorage can throw in locked-down/private browsing contexts
+    }
     setActive(false);
     onComplete();
   };
 
   useEffect(() => {
-    // Always skip the check - play animation on every page load
-    if (prefersReducedMotion) {
+    let alreadyPlayed = false;
+    try {
+      alreadyPlayed = sessionStorage.getItem(SESSION_KEY) === '1';
+    } catch {
+      alreadyPlayed = false;
+    }
+
+    if (alreadyPlayed || prefersReducedMotion) {
       finish();
       return;
     }
 
     setActive(true);
-    // Re-check after the media query hook resolves so reduced-motion never
-    // leaves a user waiting behind terminal timers.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [prefersReducedMotion]);
+  }, []);
 
   useEffect(() => {
     if (!active) return;
