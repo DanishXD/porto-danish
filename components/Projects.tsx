@@ -47,25 +47,23 @@ export function Projects() {
     >
       <div
         ref={trackRef}
-        className={`flex gap-5 px-4 sm:px-6 lg:px-10 ${prefersReducedMotion ? 'flex-col py-8 md:mx-auto md:max-w-5xl' : 'flex-col md:h-full md:w-max md:flex-row md:items-center'}`}
+        className={`flex gap-5 px-4 sm:px-6 lg:px-10 ${prefersReducedMotion ? 'terminal-scrollbar flex-col py-8 md:flex-row md:items-stretch md:overflow-x-auto md:pb-8' : 'flex-col md:h-full md:w-max md:flex-row md:items-center'}`}
       >
         <header className="flex w-full shrink-0 flex-col justify-between border-l border-line py-3 pl-5 md:w-[360px] md:py-8 md:pl-8">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">$ git log -- projects/</p>
             <h2 id="projects-title" className="mt-5 font-mono text-3xl font-medium text-fg md:text-4xl">Build process archive</h2>
             <p className="mt-5 max-w-sm text-sm leading-6 text-fg-muted">
-              Five systems across hardware, backend infrastructure, and machine learning. Scroll vertically to inspect the process queue.
+              Five systems across hardware, backend infrastructure, and machine learning. {prefersReducedMotion ? 'Scroll horizontally to inspect the process queue.' : 'Scroll vertically to inspect the process queue.'}
             </p>
           </div>
           <div className="mt-10 font-mono text-[10px] uppercase tracking-wider text-fg-muted md:mt-0">
             <p>{projects.length} records / source: lib/data.ts</p>
-            {!prefersReducedMotion && <p className="mt-2 hidden text-accent md:block">vertical input → horizontal process</p>}
+            <p className="mt-2 hidden text-accent md:block">{prefersReducedMotion ? 'drag / scroll → horizontal process' : 'vertical input → horizontal process'}</p>
           </div>
         </header>
         {projects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} />)}
-        {!prefersReducedMotion && (
-          <div className="hidden w-40 shrink-0 items-center justify-center font-mono text-xs text-fg-muted md:flex">[ end of log ]</div>
-        )}
+        <div className="hidden w-40 shrink-0 items-center justify-center font-mono text-xs text-fg-muted md:flex">[ end of log ]</div>
       </div>
     </section>
   );
