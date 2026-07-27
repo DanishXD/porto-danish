@@ -21,7 +21,7 @@ export function About() {
             <section>
               <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent">Synopsis</h3>
               <div className="mt-4 overflow-x-auto border-l-2 border-accent-2 pl-4">
-                <p className="font-mono text-sm text-fg-muted">danish [--embedded] [--backend] [--ml] [--end-to-end]</p>
+                <p className="font-mono text-sm text-fg-muted">danish [--ai] [--ml] [--cybersecurity] [--data science & analysis]</p>
               </div>
             </section>
             <section>

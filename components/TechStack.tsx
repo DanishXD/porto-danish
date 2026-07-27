@@ -30,7 +30,7 @@ export function TechStack() {
             );
           }))}
         </div>
-        <p className="mt-3 text-right font-mono text-[10px] uppercase tracking-wider text-fg-muted">{moduleIndex} modules / {stack.length} system layers / source: lib/data.ts</p>
+        <p className="mt-3 text-right font-mono text-[10px] uppercase tracking-wider text-fg-muted">{moduleIndex} modules / {stack.length} system layers </p>
       </div>
     </section>
   );

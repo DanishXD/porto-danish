@@ -105,12 +105,12 @@ export const projects: Project[] = [
     status: 'Personal project',
   },
   {
-    slug: 'esp8266-shade-net-controller',
-    title: 'ESP8266 Shade Net Controller',
+    slug: 'esp32-shade-net-controller',
+    title: 'ESP32 Shade Net Controller',
     tagline: 'Embedded IoT controller for an automated shade net',
     description:
       'An embedded project that reads ambient conditions off a DHT11 sensor and drives a servo motor to open and close a shade net automatically.',
-    tags: ['ESP8266', 'DHT11', 'Servo Motor', 'Embedded C++'],
+    tags: ['ESP32', 'DHT11', 'Servo Motor', 'Embedded C++'],
     visual: 'shade',
     status: 'Personal project',
     link: 'https://github.com/DanishXD/IOT_PROJECTCODE'
