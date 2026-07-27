@@ -64,7 +64,7 @@ export function Projects() {
         </header>
         {projects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} />)}
         {!prefersReducedMotion && (
-          <div className="hidden w-40 shrink-0 items-center justify-center font-mono text-xs text-fg-muted sm:flex">[ end of log ]</div>
+          <div className="hidden w-40 shrink-0 items-center justify-center font-mono text-xs text-fg-muted md:flex">[ end of log ]</div>
         )}
       </div>
     </section>
