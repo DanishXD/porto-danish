@@ -58,7 +58,7 @@ export function Projects() {
             </p>
           </div>
           <div className="mt-10 font-mono text-[10px] uppercase tracking-wider text-fg-muted md:mt-0">
-            <p>{projects.length} records / source: lib/data.ts</p>
+            <p>{projects.length} records</p>
             <p className="mt-2 hidden text-accent md:block">{prefersReducedMotion ? 'drag / scroll → horizontal process' : 'vertical input → horizontal process'}</p>
           </div>
         </header>
