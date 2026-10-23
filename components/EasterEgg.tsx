@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePrefersReducedMotion } from '@/lib/hooks';
+import { useI18n } from '@/lib/i18n';
 
 const TRIGGER = 'barca';
 
@@ -16,6 +17,7 @@ const TRIGGER = 'barca';
  * leaks into the main terminal-green/cyan palette.
  */
 export function EasterEgg() {
+  const { t } = useI18n();
   const [visible, setVisible] = useState(false);
   const buffer = useRef('');
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -70,7 +72,7 @@ export function EasterEgg() {
           <span>loyalty --check</span>
           <span style={{ color: 'rgb(165 0 68)' }}>→</span>
           <span style={{ color: 'rgb(0 77 152)' }}>FC Barcelona</span>
-          <span>confirmed</span>
+          <span>{t.easterEgg.confirmed}</span>
           <span style={{ color: 'rgb(57 255 20)' }}>✓</span>
           {!prefersReducedMotion && (
             <motion.span
