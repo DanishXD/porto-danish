@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { getAbout, getProfile, getProjects, stack } from './data';
+import { getAbout, getAchievements, getProfile, getProjects, stack } from './data';
 import { en } from './i18n/en';
 import { id } from './i18n/id';
 import { runCommand, type TerminalContent } from './terminal';
@@ -11,6 +11,7 @@ const contentFor = (locale: Locale): TerminalContent => ({
   projects: getProjects(locale),
   about: getAbout(locale),
   stack,
+  achievements: getAchievements(locale),
 });
 
 test('help lists every command with its description', () => {
@@ -56,6 +57,17 @@ test('commands are whitespace-normalized and empty input is ignored', () => {
   assert.equal(
     runCommand('  cat   about.txt  ', en, contentFor('en')).length,
     getAbout('en').paragraphs.length,
+  );
+});
+
+test('cat achievements.log prints a line per record', () => {
+  const content = contentFor('en');
+  const output = runCommand('cat achievements.log', en, content);
+
+  assert.equal(output.length, content.achievements.length);
+  assert.ok(output.every((line) => !line.error));
+  assert.ok(
+    output.some((line) => line.text.includes('3rd place') && line.text.includes('Beeonic')),
   );
 });
 

@@ -64,12 +64,58 @@ function ShadeIcon() {
   );
 }
 
+function FintechIcon() {
+  return (
+    <svg viewBox="0 0 64 64" className="h-16 w-16">
+      <path d="M14 44 L22 24 L32 36 L42 20 L50 40" {...STROKE} />
+      <line x1="12" y1="48" x2="52" y2="48" {...STROKE_DIM} />
+      <circle cx="32" cy="36" r="2" fill="rgb(var(--color-accent-2))" stroke="none" />
+    </svg>
+  );
+}
+
+function PitchIcon() {
+  return (
+    <svg viewBox="0 0 64 64" className="h-16 w-16">
+      <path d="M14 24 Q32 8 50 24 Q32 40 14 24 Z" {...STROKE} />
+      <path d="M26 26 V52" {...STROKE_DIM} />
+      <path d="M38 26 V46" {...STROKE_DIM} />
+    </svg>
+  );
+}
+
+function DashboardIcon() {
+  return (
+    <svg viewBox="0 0 64 64" className="h-16 w-16">
+      <rect x="12" y="14" width="40" height="36" rx="2" {...STROKE} />
+      <line x1="12" y1="24" x2="52" y2="24" {...STROKE_DIM} />
+      <rect x="18" y="32" width="6" height="12" {...STROKE_DIM} />
+      <rect x="29" y="28" width="6" height="16" {...STROKE_DIM} />
+      <rect x="40" y="35" width="6" height="9" {...STROKE_DIM} />
+    </svg>
+  );
+}
+
+function VillageIcon() {
+  return (
+    <svg viewBox="0 0 64 64" className="h-16 w-16">
+      <path d="M14 38 L26 22 L38 38 Z" {...STROKE} />
+      <path d="M34 44 L44 30 L54 44 Z" {...STROKE} />
+      <line x1="10" y1="48" x2="54" y2="48" {...STROKE_DIM} />
+    </svg>
+  );
+}
+
 const ICONS: Record<Project['visual'], () => JSX.Element> = {
   feeder: FeederIcon,
   learning: LearningIcon,
   kaggle: KaggleIcon,
   log: LogIcon,
   shade: ShadeIcon,
+  fintech: FintechIcon,
+  pitch: PitchIcon,
+  dashboard: DashboardIcon,
+  village: VillageIcon,
 };
 
 export function ProjectVisual({ variant }: { variant: Project['visual'] }) {

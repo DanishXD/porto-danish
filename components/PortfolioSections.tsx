@@ -1,5 +1,6 @@
 import type { Locale } from '@/lib/i18n/types';
 import { About } from './About';
+import { Achievements } from './Achievements';
 import { Footer } from './Footer';
 import { HomeIntro } from './HomeIntro';
 import { Nav } from './Nav';
@@ -13,6 +14,7 @@ export function PortfolioSections({ locale }: { locale: Locale }) {
       <main id="main" tabIndex={-1} className="focus:outline-none">
         <HomeIntro />
         <Projects />
+        <Achievements locale={locale} />
         <TechStack locale={locale} />
         <About locale={locale} />
       </main>

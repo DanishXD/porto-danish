@@ -1,4 +1,4 @@
-import type { Profile, Project, StackCategory } from './data';
+import type { Achievement, Profile, Project, StackCategory } from './data';
 import type { Dictionary } from './i18n/en';
 
 export type TerminalOutputLine = { text: string; error?: boolean };
@@ -8,6 +8,7 @@ export type TerminalContent = {
   projects: Project[];
   about: { paragraphs: string[] };
   stack: StackCategory[];
+  achievements: Achievement[];
 };
 
 const HELP_WIDTH = 24;
@@ -44,6 +45,11 @@ export function runCommand(
   if (command === 'cat stack.txt') {
     return content.stack.map((group) => ({
       text: `${group.category.padEnd(18, ' ')} ${group.items.join(', ')}`,
+    }));
+  }
+  if (command === 'cat achievements.log') {
+    return content.achievements.map((achievement) => ({
+      text: `${achievement.year}  ${achievement.result.padEnd(14, ' ')} ${achievement.title} — ${achievement.event}`,
     }));
   }
   if (command === 'barca') {

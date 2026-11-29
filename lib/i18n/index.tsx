@@ -3,9 +3,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import {
   getAbout,
+  getAchievements,
   getProfile,
   getProjects,
   stack,
+  type Achievement,
   type Profile,
   type Project,
   type StackCategory,
@@ -19,6 +21,7 @@ export type PortfolioContent = {
   projects: Project[];
   about: ReturnType<typeof getAbout>;
   stack: StackCategory[];
+  achievements: Achievement[];
 };
 
 type LanguageContextValue = {
@@ -75,6 +78,7 @@ export function LanguageProvider({
         projects: getProjects(locale),
         about: getAbout(locale),
         stack,
+        achievements: getAchievements(locale),
       },
     }),
     [locale, setLocale],

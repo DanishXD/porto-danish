@@ -27,13 +27,25 @@ UI copy lives in `lib/i18n/en.ts` and `lib/i18n/id.ts`; portfolio prose lives in
 
 ## Content
 
-Portfolio content lives in `lib/data.ts`. The five current project records are:
+Portfolio content lives in `lib/data.ts`. The ten current project records are:
 
 - EcoSmart Feeder
 - Study Ringkas
 - Kaggle: Wikipedia Next-Click Prediction
 - Log Integrity Monitor
 - ESP32 Shade Net Controller
+- Football Predictive Analysis
+- Celengan
+- Beeonic Mini Case — Ultrasound Triage
+- ARTESION Finance Dashboard
+- DigiDesa Clone
+
+`getAchievements` reads a separate `achievementRecords` list: competition results and
+certificates that have a document behind them (a certificate PDF or a project report).
+Each record carries `event`, optional `team` and `credential`, plus per-locale
+`title`/`detail`/`result`. Placements are stated exactly as awarded, so the Beeonic
+entry is the 3rd place on certificate `015/EKS/EVENT/ASBE/XI/2026` and IT Today is
+8th of 43 with no other rank claimed.
 
 Project visuals are decorative SVG artwork; there are no screenshot placeholders or fabricated statistics. Keep the profile status line current because it also appears in the footer.
 
@@ -49,6 +61,7 @@ ls
 ls projects/
 cat about.txt
 cat stack.txt
+cat achievements.log
 cat projects/<slug>.md
 clear
 ```
@@ -105,6 +118,7 @@ components/
   Terminal.tsx     interactive data-backed shell
   Projects.tsx     GSAP pinned project process
   ProjectCard.tsx  individual build record
+  Achievements.tsx semantic table of results and certificates
   ProjectVisual.tsx diagnostic SVG artwork
   TechStack.tsx    semantic dependency manifest
   About.tsx        manual-page profile

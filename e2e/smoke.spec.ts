@@ -39,7 +39,26 @@ test('Indonesian route renders localized server copy', async ({ page }) => {
     'href',
     'http://localhost:3000',
   );
-  await expect(page.locator('table')).toBeVisible();
+  await expect(page.getByRole('table', { name: 'Modul termuat' })).toBeVisible();
+});
+
+test('achievements section lists the verified results in both locales', async ({ page }) => {
+  await page.goto('/');
+  const english = page.locator('#achievements');
+  await expect(english.getByRole('heading', { level: 2 })).toHaveText('Verified results');
+  await expect(english.getByRole('rowheader').first()).toContainText('3rd winner, Beeonic');
+  await expect(english.getByRole('rowheader').first()).toContainText('015/EKS/EVENT/ASBE/XI/2026');
+  await expect(english).toContainText('8 / 43');
+
+  await page.goto('/id');
+  const indonesian = page.locator('#achievements');
+  await expect(indonesian.getByRole('heading', { level: 2 })).toHaveText('Hasil terverifikasi');
+  await expect(indonesian.getByRole('rowheader').first()).toContainText('Juara 3, Beeonic');
+});
+
+test('every real project is rendered as a build record', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#projects article')).toHaveCount(10);
 });
 
 test('the language toggle navigates between / and /id', async ({ page }) => {

@@ -2,18 +2,19 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, File, FolderOpen, Globe, Menu, X } from 'lucide-react';
+import { Award, ChevronDown, File, FolderOpen, Globe, Menu, X } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { LanguageToggle } from './LanguageToggle';
 
 const LINKS = [
   { href: '#projects', label: 'projects/', icon: FolderOpen },
+  { href: '#achievements', label: 'achievements.log', icon: Award },
   { href: '#stack', label: 'stack.lock', icon: File },
   { href: '#about', label: 'about.txt', icon: File },
   { href: '#contact', label: 'contact.sh', icon: File },
 ];
 
-const SECTION_IDS = ['main', 'projects', 'stack', 'about'];
+const SECTION_IDS = ['main', 'projects', 'achievements', 'stack', 'about'];
 
 export function Nav() {
   const { t } = useI18n();
