@@ -2,6 +2,8 @@
 
 A portfolio for a recruiter who has thirty seconds. The content is the design: real metrics, placements stated exactly as awarded, and project descriptions that name what each system actually does.
 
+Positioning is AI engineering, machine learning and cybersecurity. Change the availability line, the About focus line and the footer paragraph together if that target shifts, since they are read as one statement.
+
 Live site content lives in `lib/data.ts`. UI copy lives in `lib/i18n/en.ts` and `lib/i18n/id.ts`.
 
 ## Design direction
@@ -26,7 +28,7 @@ Layout rules the project follows:
 
 Both locales get their own `<html lang>`, title, description, canonical URL, Open Graph and Twitter cards, and `hreflang` alternates (`en`, `id`, `x-default`). Unknown routes return a bilingual 404 with `noindex`.
 
-The language toggle writes the last choice to `localStorage` under `portfolio-locale`, but the URL stays authoritative.
+The language toggle writes the last choice to `localStorage` under `portfolio-locale`, but the URL stays authoritative. Switching languages cross-fades the page: the toggle sets `data-lang-switching` on the body, waits 180ms, swaps the route at the bottom of the fade, then removes the attribute so the incoming tree fades back up. With `prefers-reduced-motion` the swap is instant.
 
 ## Content rules
 

@@ -74,12 +74,12 @@ export const id: Dictionary = {
     based: 'Domisili',
     email: 'Email',
     focus: 'Fokus',
-    focusValue: 'Machine learning, data engineering, sistem backend, hardware embedded',
+    focusValue: 'AI engineering, machine learning, keamanan siber, sistem backend, hardware embedded',
   },
   footer: {
     title: 'Mari bangun sesuatu.',
     description:
-      'Saya mencari magang dan posisi junior di machine learning, data, serta backend engineering. Bogor, Indonesia, terbuka untuk kerja jarak jauh.',
+      'Saya mencari magang dan posisi junior di AI engineering, machine learning, serta keamanan siber. Tangerang Selatan, Indonesia, terbuka untuk kerja jarak jauh.',
     emailLabel: 'Email',
     githubLabel: 'GitHub',
     linkedinLabel: 'LinkedIn',

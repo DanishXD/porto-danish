@@ -18,7 +18,7 @@ export function PersonJsonLd({ locale }: { locale: Locale }) {
     email: `mailto:${profile.email}`,
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Bogor',
+      addressLocality: 'South Tangerang',
       addressCountry: 'ID',
     },
     sameAs: [profile.socials.github, profile.socials.linkedin],

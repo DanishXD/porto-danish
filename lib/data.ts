@@ -10,7 +10,7 @@ import type { Locale } from './i18n/types';
 
 export const profileBase = {
   name: 'Danish Hafid Wibisono',
-  location: 'Bogor, Indonesia',
+  location: 'South Tangerang, Indonesia',
   email: 'danish.hafid@gmail.com',
   socials: {
     github: 'https://github.com/DanishXD',
@@ -34,7 +34,8 @@ const profileCopy: Record<Locale, ProfileCopy> = {
     intro:
       'Most of what I make sits where physical systems meet software: a feeder that reports over MQTT, a match-prediction pipeline with its limitations in writing, a dashboard a real fund division opens every week.',
     status: 'Building forecasting models for European football and Indonesian equities.',
-    availability: 'Open to internships and junior roles in ML and backend engineering.',
+    availability:
+      'Open to internships and junior roles in AI engineering, machine learning and cybersecurity.',
   },
   id: {
     role: 'Mahasiswa AI, IPB University',
@@ -43,7 +44,8 @@ const profileCopy: Record<Locale, ProfileCopy> = {
     intro:
       'Sebagian besar yang saya bangun berada di titik temu sistem fisik dan perangkat lunak: feeder yang melapor lewat MQTT, pipeline prediksi pertandingan yang keterbatasannya ditulis terbuka, dashboard yang benar-benar dibuka divisi dana setiap pekan.',
     status: 'Mengembangkan model peramalan untuk sepak bola Eropa dan saham Indonesia.',
-    availability: 'Terbuka untuk magang dan posisi junior di ML maupun backend engineering.',
+    availability:
+      'Terbuka untuk magang dan posisi junior di AI engineering, machine learning, dan keamanan siber.',
   },
 };
 
@@ -419,7 +421,7 @@ type AboutCopy = {
 const aboutCopy: Record<Locale, AboutCopy> = {
   en: {
     paragraphs: [
-      'I study AI at IPB University in Bogor, and most of what I build sits where hardware, backend systems and data meet. A feeder that talks to a backend over MQTT. A model that has to hold up on real match data instead of a clean benchmark.',
+      'I study AI at IPB University, and most of what I build sits where hardware, backend systems and data meet. A feeder that talks to a backend over MQTT. A model that has to hold up on real match data instead of a clean benchmark.',
       'I move between firmware, APIs and model training because I want to see the whole system, from a sensor reading to the screen someone actually opens. That range is deliberate. It is also why I read the failure cases closely: the draw recall I could not fix, the duplicate images I had to remove before a validation split meant anything.',
     ],
     pullquote:
@@ -427,7 +429,7 @@ const aboutCopy: Record<Locale, AboutCopy> = {
   },
   id: {
     paragraphs: [
-      'Saya menempuh studi AI di IPB University, Bogor, dan sebagian besar yang saya bangun berada di titik temu hardware, sistem backend, dan data. Feeder yang berbicara dengan backend lewat MQTT. Model yang harus bertahan pada data pertandingan nyata, bukan benchmark yang bersih.',
+      'Saya menempuh studi AI di IPB University, dan sebagian besar yang saya bangun berada di titik temu hardware, sistem backend, dan data. Feeder yang berbicara dengan backend lewat MQTT. Model yang harus bertahan pada data pertandingan nyata, bukan benchmark yang bersih.',
       'Saya berpindah antara firmware, API, dan pelatihan model karena ingin melihat sistem secara utuh, dari bacaan sensor sampai layar yang benar-benar dibuka orang. Rentang itu disengaja. Itu juga sebabnya saya membaca kasus kegagalan dengan teliti: recall kelas seri yang belum bisa saya perbaiki, gambar duplikat yang harus saya buang sebelum pembagian validasi berarti apa pun.',
     ],
     pullquote:

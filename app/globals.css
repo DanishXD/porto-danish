@@ -33,6 +33,13 @@ body {
   font-synthesis-weight: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Cross-fade around a language change. The toggle sets the attribute and
+   this rule does the visual work in both directions. */
+body[data-lang-switching='true'] {
+  opacity: 0.25;
 }
 
 body::after {
@@ -151,6 +158,12 @@ p {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  body,
+  body[data-lang-switching='true'] {
+    opacity: 1;
+    transition: none;
   }
 
   *,

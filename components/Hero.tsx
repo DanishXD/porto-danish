@@ -130,11 +130,11 @@ export function Hero({ locale }: { locale: Locale }) {
               } ${index === 3 ? 'sm:border-l' : ''}`}
             >
               <dt className="sr-only">{stat.label}</dt>
-              <dd>
-                <span className="tnum font-display text-3xl font-semibold tracking-tight text-ink">
+              <dd className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
+                <span className="tnum font-display text-3xl font-semibold leading-none tracking-tight text-ink">
                   {stat.value}
                 </span>
-                <span className="ml-2 font-mono text-[11px] uppercase tracking-[0.16em] text-faint">
+                <span className="font-mono text-[11px] uppercase leading-tight tracking-[0.16em] text-faint">
                   {stat.label}
                 </span>
               </dd>

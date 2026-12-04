@@ -72,6 +72,36 @@ test('the language toggle navigates between / and /id', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
+test('switching language dims the page and restores it', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+
+  const dimming = page.evaluate(
+    () =>
+      new Promise<boolean>((resolve) => {
+        const started = performance.now();
+        const check = () => {
+          const opacity = Number(getComputedStyle(document.body).opacity);
+          if (opacity < 0.9) return resolve(true);
+          if (performance.now() - started > 2500) return resolve(false);
+          requestAnimationFrame(check);
+        };
+        check();
+      }),
+  );
+
+  await page.getByRole('button', { name: 'Switch to Indonesian' }).first().click();
+  expect(await dimming).toBe(true);
+
+  await expect(page).toHaveURL(/\/id$/);
+  await expect
+    .poll(() => page.evaluate(() => Number(getComputedStyle(document.body).opacity)), {
+      timeout: 4000,
+    })
+    .toBe(1);
+  expect(await page.evaluate(() => document.body.dataset.langSwitching ?? null)).toBeNull();
+});
+
 test('in-page navigation reaches every section', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');

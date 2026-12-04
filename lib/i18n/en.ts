@@ -73,12 +73,12 @@ export const en = {
     based: 'Based in',
     email: 'Email',
     focus: 'Focus',
-    focusValue: 'Machine learning, data engineering, backend systems, embedded hardware',
+    focusValue: 'AI engineering, machine learning, cybersecurity, backend systems, embedded hardware',
   },
   footer: {
     title: 'Let us build something.',
     description:
-      'I am looking for internships and junior roles in machine learning, data and backend engineering. Bogor, Indonesia, happy to work remotely.',
+      'I am looking for internships and junior roles in AI engineering, machine learning and cybersecurity. South Tangerang, Indonesia, happy to work remotely.',
     emailLabel: 'Email',
     githubLabel: 'GitHub',
     linkedinLabel: 'LinkedIn',
