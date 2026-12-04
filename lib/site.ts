@@ -22,7 +22,7 @@ export function getMetadata(locale: Locale): Metadata {
   const profile = getProfile(locale);
   const t = getDictionary(locale);
   const path = localePath(locale);
-  const title = `${profile.name} — ${profile.role}`;
+  const title = `${profile.name}, ${profile.role}`;
   const description = profile.tagline;
   const keywords = t.meta.keywords;
 
@@ -30,7 +30,7 @@ export function getMetadata(locale: Locale): Metadata {
     metadataBase: new URL(siteUrl),
     title,
     description,
-    applicationName: `${profile.name} — Portfolio`,
+    applicationName: `${profile.name}, Portfolio`,
     authors: [{ name: profile.name, url: siteUrl }],
     creator: profile.name,
     publisher: profile.name,
@@ -47,7 +47,7 @@ export function getMetadata(locale: Locale): Metadata {
     openGraph: {
       type: 'profile',
       url: path,
-      siteName: `${profile.name} — Portfolio`,
+      siteName: `${profile.name}, Portfolio`,
       title,
       description,
       locale: locale === 'id' ? 'id_ID' : 'en_US',
@@ -57,7 +57,7 @@ export function getMetadata(locale: Locale): Metadata {
           url: '/og.png',
           width: 1200,
           height: 630,
-          alt: `${profile.name} — ${profile.role}`,
+          alt: `${profile.name}, ${profile.role}`,
           type: 'image/png',
         },
       ],
@@ -66,7 +66,7 @@ export function getMetadata(locale: Locale): Metadata {
       card: 'summary_large_image',
       title,
       description,
-      images: [{ url: '/og.png', alt: `${profile.name} — ${profile.role}` }],
+      images: [{ url: '/og.png', alt: `${profile.name}, ${profile.role}` }],
     },
     icons: {
       icon: [

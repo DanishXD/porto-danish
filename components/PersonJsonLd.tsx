@@ -1,4 +1,4 @@
-import { getAchievements, getProfile, stack } from '@/lib/data';
+import { getAchievements, getProfile, getProjects, stack } from '@/lib/data';
 import { localePath, siteUrl } from '@/lib/site';
 import type { Locale } from '@/lib/i18n/types';
 
@@ -16,11 +16,28 @@ export function PersonJsonLd({ locale }: { locale: Locale }) {
     jobTitle: profile.role,
     description: profile.tagline,
     email: `mailto:${profile.email}`,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Bogor',
+      addressCountry: 'ID',
+    },
     sameAs: [profile.socials.github, profile.socials.linkedin],
     knowsAbout: stack.flatMap((group) => group.items),
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'IPB University',
+    },
     award: getAchievements(locale)
-      .filter((achievement) => achievement.kind === 'win' || achievement.kind === 'rank')
-      .map((achievement) => `${achievement.title} — ${achievement.event}`),
+      .filter((item) => item.kind === 'win' || item.kind === 'rank')
+      .map((item) => `${item.title}, ${item.event}`),
+    subjectOf: getProjects(locale)
+      .filter((project) => project.link)
+      .map((project) => ({
+        '@type': 'CreativeWork',
+        name: project.title,
+        description: project.tagline,
+        url: project.link,
+      })),
   };
 
   return (

@@ -1,50 +1,146 @@
-'use client';
+import { getAchievements, getProfile, getProjects } from '@/lib/data';
+import { getDictionary } from '@/lib/i18n/dictionaries';
+import type { Locale } from '@/lib/i18n/types';
 
-import { motion } from 'framer-motion';
-import { usePrefersReducedMotion } from '@/lib/hooks';
-import { useI18n } from '@/lib/i18n';
-import { Terminal } from './Terminal';
+export function Hero({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
+  const profile = getProfile(locale);
+  const projects = getProjects(locale);
+  const achievements = getAchievements(locale);
 
-export function Hero({ ready }: { ready: boolean }) {
-  const { t, content } = useI18n();
-  const { profile, projects, stack } = content;
-  const prefersReducedMotion = usePrefersReducedMotion();
-  const show = ready || prefersReducedMotion;
+  const facts = [
+    { label: t.hero.based, value: profile.location },
+    { label: t.hero.currently, value: profile.status },
+  ];
+
+  const stats = [
+    { value: String(projects.length).padStart(2, '0'), label: locale === 'id' ? 'proyek' : 'projects' },
+    {
+      value: String(achievements.length).padStart(2, '0'),
+      label: locale === 'id' ? 'hasil terdokumentasi' : 'documented results',
+    },
+    { value: '0.211', label: locale === 'id' ? 'RPS terbaik' : 'best RPS' },
+    { value: '3,800', label: locale === 'id' ? 'laga dimodelkan' : 'matches modelled' },
+  ];
 
   return (
-    <section aria-labelledby="hero-title" className="workstation-grid min-h-[100svh] border-b border-line px-4 pb-12 pt-20 sm:px-6 lg:px-10 lg:pb-16">
-      <motion.div
-        initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 10 }}
-        animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-        transition={{ duration: prefersReducedMotion ? 0 : 0.45 }}
-        className="mx-auto grid max-w-[1500px] gap-3 lg:grid-cols-[280px_minmax(0,1fr)]"
-      >
-        <aside className="pane flex flex-col" aria-label={t.hero.asideLabel}>
-          <div className="pane-bar"><span>explorer</span><span>01</span></div>
-          <div className="border-b border-line p-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">{t.hero.operator}</p>
-            <h1 id="hero-title" className="mt-3 font-mono text-2xl font-medium leading-tight text-fg">{profile.name}</h1>
-            <p className="mt-3 text-sm leading-6 text-fg-muted">{profile.role}</p>
-          </div>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 border-b border-line p-5 font-mono text-[11px]">
-            <dt className="text-fg-muted">{t.hero.focusLabel}</dt><dd className="text-accent">{t.hero.focusValue}</dd>
-            <dt className="text-fg-muted">{t.hero.statusLabel}</dt><dd className="text-success">{t.hero.statusValue}</dd>
-            <dt className="text-fg-muted">{t.hero.buildsLabel}</dt><dd className="text-fg">{String(projects.length).padStart(2, '0')} {t.hero.buildsSuffix}</dd>
-            <dt className="text-fg-muted">{t.hero.stackLabel}</dt><dd className="text-fg">{String(stack.length).padStart(2, '0')} {t.hero.stackSuffix}</dd>
-          </dl>
-          <div className="flex-1 p-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted">{t.hero.missionLog}</p>
-            <p className="mt-3 text-sm leading-6 text-fg">{profile.tagline}</p>
-            <p className="mt-5 border-l-2 border-accent-2 pl-3 font-mono text-[11px] leading-5 text-fg-muted">
-              {t.hero.statusPrefix} {profile.status}
+    <section
+      id="top"
+      aria-labelledby="hero-title"
+      className="relative overflow-hidden border-b border-line"
+    >
+      <div className="shell relative pb-14 pt-14 sm:pt-20 lg:pb-20 lg:pt-24">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-16">
+          <div>
+            <p className="rise rise-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+              <span aria-hidden="true" className="inline-block h-1.5 w-1.5 bg-accent" />
+              {profile.availability}
             </p>
+
+            <h1
+              id="hero-title"
+              className="rise rise-2 mt-6 font-display text-[clamp(2.9rem,8.5vw,5.6rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-ink"
+            >
+              Danish Hafid
+              <br />
+              <span className="text-muted">Wibisono</span>
+            </h1>
+
+            <div className="rise rise-3 mt-8 max-w-prose">
+              <p className="text-lg leading-7 text-ink sm:text-xl sm:leading-8">
+                {profile.tagline}
+              </p>
+              <p className="mt-4 text-[15px] leading-7 text-muted">{profile.intro}</p>
+            </div>
+
+            <div className="rise rise-4 mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <a
+                href="#work"
+                className="group inline-flex items-center gap-2 border border-ink bg-ink px-5 py-3 text-[12px] font-medium uppercase tracking-[0.12em] text-paper transition-colors hover:border-accent hover:bg-accent"
+              >
+                {t.hero.primaryCta}
+                <span aria-hidden="true" className="transition-transform group-hover:translate-y-0.5">
+                  &darr;
+                </span>
+              </a>
+              <a
+                href={`mailto:${profile.email}`}
+                className="link font-mono text-[12px] uppercase tracking-[0.12em] text-ink"
+              >
+                {t.hero.secondaryCta}
+              </a>
+            </div>
           </div>
-        </aside>
-        <Terminal />
-      </motion.div>
-      <div className="mx-auto mt-3 flex max-w-[1500px] flex-wrap justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-fg-muted">
-        <span>{t.hero.workspace}</span>
-        <a href="#projects" className="text-accent hover:text-fg">{t.hero.openProjects}</a>
+
+          <aside
+            aria-label={t.hero.availability}
+            className="rise rise-3 self-start border-t border-line-strong lg:mt-2"
+          >
+            <div className="border-b border-line py-4">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
+                {t.about.role}
+              </p>
+              <p className="mt-1.5 text-[15px] leading-6 text-ink">{profile.role}</p>
+            </div>
+            {facts.map((fact) => (
+              <div key={fact.label} className="border-b border-line py-4">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
+                  {fact.label}
+                </p>
+                <p className="mt-1.5 text-[15px] leading-6 text-ink">{fact.value}</p>
+              </div>
+            ))}
+            <div className="border-b border-line py-4">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
+                {t.hero.links}
+              </p>
+              <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+                <a
+                  href={profile.socials.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link font-mono text-[12px] text-ink"
+                >
+                  GitHub
+                </a>
+                <a
+                  href={profile.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link font-mono text-[12px] text-ink"
+                >
+                  LinkedIn
+                </a>
+                <a href={`mailto:${profile.email}`} className="link font-mono text-[12px] text-ink">
+                  Email
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <dl className="mt-14 grid grid-cols-2 border-t border-line-strong sm:grid-cols-4">
+          {stats.map((stat, index) => (
+            <div
+              key={stat.label}
+              className={`py-5 sm:py-6 ${
+                index % 2 === 1 ? 'border-l border-line pl-5' : ''
+              } ${index >= 2 ? 'border-t border-line sm:border-t-0' : ''} ${
+                index === 2 ? 'sm:border-l' : ''
+              } ${index === 3 ? 'sm:border-l' : ''}`}
+            >
+              <dt className="sr-only">{stat.label}</dt>
+              <dd>
+                <span className="tnum font-display text-3xl font-semibold tracking-tight text-ink">
+                  {stat.value}
+                </span>
+                <span className="ml-2 font-mono text-[11px] uppercase tracking-[0.16em] text-faint">
+                  {stat.label}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

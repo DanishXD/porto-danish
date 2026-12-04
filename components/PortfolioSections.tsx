@@ -1,24 +1,26 @@
 import type { Locale } from '@/lib/i18n/types';
 import { About } from './About';
-import { Achievements } from './Achievements';
-import { Footer } from './Footer';
-import { HomeIntro } from './HomeIntro';
-import { Nav } from './Nav';
-import { Projects } from './Projects';
-import { TechStack } from './TechStack';
+import { Hero } from './Hero';
+import { ProjectIndex } from './ProjectIndex';
+import { Results } from './Results';
+import { SiteFooter } from './SiteFooter';
+import { SiteHeader } from './SiteHeader';
+import { Stack } from './Stack';
+import { Work } from './Work';
 
 export function PortfolioSections({ locale }: { locale: Locale }) {
   return (
     <>
-      <Nav />
+      <SiteHeader />
       <main id="main" tabIndex={-1} className="focus:outline-none">
-        <HomeIntro />
-        <Projects />
-        <Achievements locale={locale} />
-        <TechStack locale={locale} />
+        <Hero locale={locale} />
+        <Work locale={locale} />
+        <ProjectIndex locale={locale} />
+        <Results locale={locale} />
+        <Stack locale={locale} />
         <About locale={locale} />
       </main>
-      <Footer locale={locale} />
+      <SiteFooter locale={locale} />
     </>
   );
 }

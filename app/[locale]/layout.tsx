@@ -1,6 +1,5 @@
 import type { Viewport } from 'next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { EasterEgg } from '@/components/EasterEgg';
 import { PersonJsonLd } from '@/components/PersonJsonLd';
 import { SkipLink } from '@/components/SkipLink';
 import { fontClassName } from '@/lib/fonts';
@@ -13,8 +12,8 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#111315',
-  colorScheme: 'dark',
+  themeColor: '#f1f1ed',
+  colorScheme: 'light',
 };
 
 export default async function LocaleLayout({
@@ -32,7 +31,6 @@ export default async function LocaleLayout({
       <body className="relative">
         <LanguageProvider initialLocale={locale}>
           <SkipLink />
-          <EasterEgg />
           {children}
           <PersonJsonLd locale={locale} />
           {process.env.VERCEL ? <SpeedInsights /> : null}

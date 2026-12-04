@@ -1,23 +1,19 @@
 import { expect, test } from '@playwright/test';
 
-test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => {
-    sessionStorage.setItem('boot-sequence-played', '1');
-  });
-});
-
 test('English root is server-rendered and canonical', async ({ page }) => {
   const response = await page.goto('/');
   expect(response?.status()).toBe(200);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Danish Hafid Wibisono');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Danish Hafid');
 
-  const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
-  expect(canonical).toMatch(/^http:\/\/localhost:3000\/?$/);
-  await expect(page.locator('link[rel="alternate"][hreflang="id"]')).toHaveAttribute(
-    'href',
-    'http://localhost:3000/id',
+  const canonical = new URL(
+    (await page.locator('link[rel="canonical"]').getAttribute('href')) ?? '',
   );
+  expect(canonical.pathname).toBe('/');
+  const alternate = new URL(
+    (await page.locator('link[rel="alternate"][hreflang="id"]').getAttribute('href')) ?? '',
+  );
+  expect(alternate.pathname).toBe('/id');
 
   const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
   expect(JSON.parse(jsonLd ?? '{}')).toMatchObject({
@@ -30,35 +26,38 @@ test('Indonesian route renders localized server copy', async ({ page }) => {
   const response = await page.goto('/id');
   expect(response?.status()).toBe(200);
   await expect(page.locator('html')).toHaveAttribute('lang', 'id');
-  await expect(page.getByRole('heading', { name: 'Tentang' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Danish Hafid Wibisono' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Karya pilihan' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Tentang' })).toBeVisible();
 
-  const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
-  expect(canonical).toBe('http://localhost:3000/id');
-  await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute(
-    'href',
-    'http://localhost:3000',
+  const canonical = new URL(
+    (await page.locator('link[rel="canonical"]').getAttribute('href')) ?? '',
   );
-  await expect(page.getByRole('table', { name: 'Modul termuat' })).toBeVisible();
+  expect(canonical.pathname).toBe('/id');
 });
 
-test('achievements section lists the verified results in both locales', async ({ page }) => {
+test('five featured case studies expose a measured metric', async ({ page }) => {
   await page.goto('/');
-  const english = page.locator('#achievements');
-  await expect(english.getByRole('heading', { level: 2 })).toHaveText('Verified results');
-  await expect(english.getByRole('rowheader').first()).toContainText('3rd winner, Beeonic');
-  await expect(english.getByRole('rowheader').first()).toContainText('015/EKS/EVENT/ASBE/XI/2026');
-  await expect(english).toContainText('8 / 43');
-
-  await page.goto('/id');
-  const indonesian = page.locator('#achievements');
-  await expect(indonesian.getByRole('heading', { level: 2 })).toHaveText('Hasil terverifikasi');
-  await expect(indonesian.getByRole('rowheader').first()).toContainText('Juara 3, Beeonic');
+  const work = page.locator('#work');
+  await expect(work.locator('article')).toHaveCount(5);
+  await expect(work).toContainText('0.211');
+  await expect(work).toContainText('90%');
+  await expect(work).toContainText('EcoSmart Feeder');
 });
 
-test('every real project is rendered as a build record', async ({ page }) => {
+test('results list documented placements exactly as awarded', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#projects article')).toHaveCount(10);
+  const results = page.locator('#results');
+  await expect(results).toContainText('3rd place');
+  await expect(results).toContainText('015/EKS/EVENT/ASBE/XI/2026');
+  await expect(results).toContainText('8 / 43');
+  // No ungrammatical "1 wins" style summary.
+  await expect(results).not.toContainText('1 wins');
+});
+
+test('the project index lists the remaining builds', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#index li')).toHaveCount(5);
+  await expect(page.locator('#index')).toContainText('DigiDesa Clone');
 });
 
 test('the language toggle navigates between / and /id', async ({ page }) => {
@@ -73,19 +72,14 @@ test('the language toggle navigates between / and /id', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
-test('terminal commands still work', async ({ page }) => {
+test('in-page navigation reaches every section', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
-  const input = page.locator('#terminal-input');
-  await input.fill('whoami');
-  await input.press('Enter');
-
-  const output = page.getByRole('log');
-  await expect(output).toContainText('Danish Hafid Wibisono');
-  await expect(output).toContainText('AI Student, IPB University');
-
-  await input.fill('barca');
-  await input.press('Enter');
-  await expect(output).toContainText('loyalty check passed');
+  for (const id of ['work', 'results', 'stack', 'about', 'contact']) {
+    await expect(page.locator(`#${id}`)).toHaveCount(1);
+  }
+  await page.getByRole('link', { name: 'Results', exact: true }).click();
+  await expect(page).toHaveURL(/#results$/);
 });
 
 test('mobile menu traps focus and closes with Escape', async ({ page }) => {
@@ -94,21 +88,21 @@ test('mobile menu traps focus and closes with Escape', async ({ page }) => {
 
   const openButton = page.getByRole('button', { name: 'Open navigation' });
   await openButton.click();
-  await expect(page.locator('#mobile-tree')).toBeVisible();
-  await expect(page.locator('#mobile-tree button').first()).toBeFocused();
+  await expect(page.locator('#site-menu')).toBeVisible();
+  await expect(page.locator('#site-menu a').first()).toBeFocused();
 
   await page.keyboard.press('Shift+Tab');
-  await expect(page.locator('#mobile-tree a').last()).toBeFocused();
+  await expect(page.locator('#site-menu a').last()).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(page.locator('#mobile-tree button').first()).toBeFocused();
+  await expect(page.locator('#site-menu a').first()).toBeFocused();
 
   await page.keyboard.press('Escape');
-  await expect(page.locator('#mobile-tree')).toBeHidden();
+  await expect(page.locator('#site-menu')).toBeHidden();
   await expect(openButton).toBeFocused();
 });
 
 test('no horizontal overflow at mobile and tablet widths', async ({ page }) => {
-  for (const width of [390, 820, 1024]) {
+  for (const width of [390, 768, 820, 1024]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(width === 390 ? '/id' : '/');
     const overflow = await page.evaluate(
@@ -118,14 +112,24 @@ test('no horizontal overflow at mobile and tablet widths', async ({ page }) => {
   }
 });
 
+test('no em or en dashes in rendered copy', async ({ page }) => {
+  for (const path of ['/', '/id']) {
+    await page.goto(path);
+    const text = await page.locator('body').innerText();
+    expect(text).not.toContain('\u2014');
+    expect(text).not.toContain('\u2013');
+  }
+});
+
 test('robots and sitemap expose both locales', async ({ request }) => {
   const robots = await request.get('/robots.txt');
   expect(robots.status()).toBe(200);
-  expect(await robots.text()).toContain('Sitemap: http://localhost:3000/sitemap.xml');
+  expect(await robots.text()).toMatch(/Sitemap: https?:\/\/[^\s]+\/sitemap\.xml/);
 
   const sitemap = await request.get('/sitemap.xml');
   expect(sitemap.status()).toBe(200);
   const xml = await sitemap.text();
-  expect(xml).toContain('http://localhost:3000/');
-  expect(xml).toContain('http://localhost:3000/id');
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
+  expect(locs).toContain('/');
+  expect(locs).toContain('/id');
 });

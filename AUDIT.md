@@ -1,165 +1,88 @@
-# Audit — Danish Hafid Portfolio
+# Audit and redesign, Danish Hafid Portfolio
 
-**Tanggal audit awal:** 23 Oktober 2026
-**Status akhir:** P0–P2 selesai; P3 ikut diselesaikan
-**Baseline commit:** `c63823b`
-**Target:** `C:\Users\danis\Documents\danish-portfolio\danish-portfolio`
+**Date:** 4 December 2026
+**Baseline commit:** `f7f1447`
+**Scope:** full design and content audit, then a rebuild of the presentation layer
 
-**Metode:** review `app/`, `components/`, `lib/`, konfigurasi; `tsc --noEmit`; `eslint`; `next build`; unit test; Playwright headless pada 1440 / 1024 / 820 / 390 px untuk EN dan ID; pemeriksaan route, metadata, header keamanan, aset, console browser, dan `npm audit`.
+## What the audit found
 
----
+The code was clean. The problem was the costume.
 
-## 1. Ringkasan status
+The site presented itself as a fake workstation: a BIOS boot sequence, a sandboxed shell in the hero, and every section wrapped in the same mono-bordered "pane" with a file-path title bar. The boot sequence cost roughly 1.2 seconds before the hero appeared. The terminal was a second navigation system the reader had to learn before reaching any content.
 
-| Prioritas | Jumlah | Status |
-|---|---:|---|
-| P0 | 1 | Selesai |
-| P1 | 7 | Selesai |
-| P2 | 10 | Selesai |
-| P3 | 2 | Selesai (bonus) |
+Underneath that costume the content was strong. A third place at Beeonic 2026. A football pipeline with an honest 0.211 out-of-band RPS and its limitation written down. A finance dashboard an organisation actually uses. None of it was readable at a glance, because every section had the same visual weight, the same 10px mono labels, and the same border treatment.
 
-Semua fitur lama dipertahankan: boot sequence, terminal + history + `barca`, GSAP pinned projects, reduced-motion fallback, contact links, dan Speed Insights (khusus deployment Vercel).
+Specific defects:
 
-### Skor baseline dan akhir
+| Area | Problem |
+|---|---|
+| Hierarchy | Every section used the same pane chrome, so nothing led the eye. The hero had no focal point beyond a terminal prompt. |
+| Typography | 10px uppercase mono for all metadata. Body copy at 14px. No display face, so headlines carried no weight. |
+| Content | Metrics that existed in the work (0.211 RPS, 90% of cancers in the top 30%, 0.872 accuracy, 44 pytest cases) were buried mid-paragraph or absent. |
+| Density | Ten projects rendered as ten equal cards in a horizontal scroll. Probe of the page showed no ranking of importance. |
+| Motion | A GSAP pinned horizontal scroll on desktop, plus a boot overlay, plus a marquee. Three attention mechanisms competing over nothing in particular. |
+| Assets | The favicon was a green `>_` glyph. The OG card was a flat dark rectangle. Project visuals were hand-drawn SVG line icons captioned as decorative. |
+| Accessibility | Labels at 10px are hard to read at any distance. Contrast on the muted text was not measured. |
+| Performance | First Load JS was 205 kB, mostly Framer Motion plus GSAP for two effects. |
 
-| Area | Baseline | Akhir | Catatan |
-|---|---:|---:|---|
-| Identitas & desain | 8.5 | 9.0 | Konsep workstation tetap kuat dan konsisten |
-| Tipografi & keterbacaan | 7.0 | 8.5 | Label 10px naik ke 11px; About dibatasi 70ch |
-| Responsif & mobile | 8.0 | 9.0 | Tanpa overflow; menu mobile punya focus trap |
-| Performa | 6.5 | 8.0 | Section statis menjadi RSC; boot ±1,2 dtk; LCP lokal ±1,0–1,4 dtk |
-| SEO | 4.0 | 9.0 | Route EN/ID server-rendered, canonical, hreflang, OG, sitemap, robots, JSON-LD |
-| Aksesibilitas | 7.5 | 9.0 | Focus ring terminal, heading About, focus trap, tabel semantik |
-| Kualitas kode | 8.0 | 9.0 | Dead code dihapus, interpreter terminal diekstrak, test + CI |
-| Keamanan | 5.0 | 9.0 | Next 15.5.28, header keamanan, CSP produksi, audit produksi 0 |
-| Konten | 7.0 | 7.5 | Copy EN diperbaiki; screenshot asli belum ada |
-| **Overall** | **±7.2** | **±8.7** | Portfolio personal yang siap deploy |
+## What I changed
 
----
+### Foundation
 
-## 2. Temuan prioritas dan status
+- Replaced the dark terminal palette with a paper and ink system. One accent (vermilion `#c0341c`) marks measured numbers and the single win.
+- Three typefaces: Bricolage Grotesque for display, Instrument Sans for body, IBM Plex Mono for metadata and figures.
+- Removed the 32px background stripe grid and the pane component. Content is separated by hairline rules and whitespace instead of boxes.
+- Added a 3.5% SVG grain overlay, fixed and non-interactive, to stop large paper areas reading as flat vector.
 
-| ID | Prioritas | Area | Status | Implementasi |
-|---|---|---|---|---|
-| A-01 | P0 | Keamanan | **Selesai** | Next.js `14.2.5` → `15.5.28`; `eslint-config-next` ikut naik. Advisory critical/high pada paket `next` teratasi; temuan high yang tersisa hanya di toolchain dev Tailwind/ESLint. Override `postcss@8.5.31` untuk salinan internal Next. |
-| A-02 | P1 | Performa | **Selesai** | Boot dipersingkat: 4 × 160 ms + 250 ms hold + 300 ms fade (±1,2 dtk). Hero tidak lagi menunggu 2,4 dtk. LCP lokal terukur ±1,0 dtk desktop / ±1,4 dtk mobile. |
-| A-03 | P1 | SEO | **Selesai** | Metadata lengkap per locale, `metadataBase`, canonical, Open Graph, Twitter card, `robots.ts`, `sitemap.ts`, `manifest.ts`, JSON-LD `Person`, OG 1200×630, favicon, apple icon. |
-| A-04 | P1 | SEO / i18n | **Selesai** | Route `/[locale]`; `/` adalah URL publik EN (middleware rewrite ke `/en`), `/id` ID server-rendered, `/en` 308 ke `/`. `<html lang>`, canonical, dan `hreflang` (`en`, `id`, `x-default`) per halaman. |
-| A-05 | P1 | Aksesibilitas | **Selesai** | Override `outline-none` di input terminal dihapus; fokus global terlihat (`2px solid rgb(86,156,214)`). |
-| A-06 | P1 | Aksesibilitas | **Selesai** | About memakai `h2` “About”/“Tentang”; “Name”/“Nama” menjadi `h3`. Hierarki heading benar. |
-| A-07 | P1 | Aksesibilitas | **Selesai** | Menu mobile: focus trap, `Escape`, restore fokus ke tombol, tutup otomatis saat resize ke desktop. Diuji Playwright. |
-| A-08 | P1 | Performa / arsitektur | **Selesai** | `page.tsx` dipecah menjadi server composition (`PortfolioSections`) + client islands (`HomeIntro`, `Nav`, `Projects`). `TechStack`, `About`, `Footer` sekarang Server Components. |
-| A-09 | P2 | Tipografi | **Selesai** | Semua label informatif `text-[10px]` → `text-[11px]`; `.pane-bar` 0,6875rem. |
-| A-10 | P2 | Tipografi | **Selesai** | Body About dibatasi `max-w-[70ch]`; line-height 8. |
-| A-11 | P2 | UX | **Selesai** | Status dan link project card memakai `flex-wrap` + `min-w-0`; tidak bertumpuk. |
-| A-12 | P2 | UX / mobile | **Selesai** | Slug panjang di pane bar di-truncate dengan `title` berisi path lengkap. |
-| A-13 | P2 | Aksesibilitas | **Selesai** | `TechStack` memakai `<table>`, `<caption>`, `<th scope="col">`, dan `<th scope="row">`; mutasi `moduleIndex` dihapus. |
-| A-14 | P2 | Keamanan | **Selesai** | Header `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS; CSP hanya di produksi, dengan allowlist Speed Insights. |
-| A-15 | P2 | Maintainability | **Selesai** | `stats`, `about`, `projects`, `marketTicker` dihapus. Komentar PLACEHOLDER yang sudah tidak relevan dibersihkan. |
-| A-16 | P2 | Maintainability | **Selesai** | Script `typecheck`, `test`, `test:e2e`; 6 unit test untuk `runCommand`; 7 smoke test Playwright; workflow CI GitHub Actions. |
-| A-17 | P3 | Performa | **Selesai** | Scroll listener Nav diganti `IntersectionObserver`; contact memakai observer terpisah. Tidak ada `setState` per frame scroll. |
-| A-18 | P3 | Maintainability | **Selesai** | `TechStack` menghitung baris dari `flatMap`, tanpa mutasi saat render. |
+### Structure
 
----
+- Deleted the boot sequence, the terminal, the GSAP scroll pin, Framer Motion, the sweep of pane components and the easter egg.
+- Replaced them with seven server-rendered sections: header, hero, work, project index, results, stack, footer.
+- The hero is now an editorial masthead with an availability line, a fact table and a four-figure metric strip.
+- The five strongest projects became case studies. Each one leads with its measured number in display type, not a decorative icon.
+- The remaining five became a compact index table, which is the right weight for supporting work.
 
-## 3. Verifikasi akhir
+### Content
 
-### Build dan test
+- Rewrote every project description to lead with what it does and what it measured.
+- Promoted the buried numbers into the layout: 0.211 RPS, 90% of cancers in the top 30%, 0.872 accuracy, 44 tests, 3,800 matches, 7 products.
+- Removed the second-person terminal strings from both dictionaries. Removed em and en dashes from all copy.
+- Added a four-figure metric strip to the hero that reports only facts present in the project data.
+- Wrote the About section around the honest-failure theme that already ran through the project copy, and gave it a pull quote.
 
-- `npm run typecheck` → bersih.
-- `npm run lint` → 0 warning/error.
-- `npm test` → 6/6 lulus.
-- `npm run build` → sukses.
-  - `/[locale]` SSG untuk `/en` dan `/id`; halaman ±59,3 kB, First Load JS ±205 kB.
-  - `/[locale]/[...rest]` menangani 404.
-  - Middleware ±33,9 kB.
-- `npm run test:e2e` → 7/7 lulus:
-  - EN root server-rendered, canonical, `hreflang`, JSON-LD.
-  - ID route server-rendered, canonical, tabel semantik.
-  - Toggle EN ↔ ID.
-  - Terminal `whoami` dan `barca`.
-  - Mobile focus trap, `Escape`, restore fokus.
-  - Tidak ada overflow horizontal di 390 / 820 / 1024.
-  - `robots.txt` dan `sitemap.xml` memuat kedua locale.
+### Assets
 
-### Dependency
+- New favicon, apple icon, 512px icon and manifest entry, all from one monogram.
+- New 1200x630 OG card built to match the site's type and palette.
 
-- `npm audit --omit=dev` → **0 vulnerabilities**.
-- `npm audit` → 9 dev-only findings (2 moderate, 7 high) dari toolchain Tailwind 3 / ESLint 8, terutama `braces` via `chokidar`/`fast-glob` dan `postcss-selector-parser` via `postcss-nested`.
-- Tidak menjalankan `npm audit fix --force` karena akan memasang Tailwind CSS 4 dan ESLint 9, keduanya breaking. Temuan tersebut tidak masuk bundle produksi.
+### Verification tooling
 
-### Route dan HTTP
+- `lib/content.test.ts` enforces content integrity: every featured project needs a metric, placements stay exact, both dictionaries share a key structure, and no copy contains an em or en dash.
+- `scripts/audit.mjs` measures computed contrast for every visible text node against its resolved background, checks heading order, and reports unlabelled controls. It is a real measurement, not a lint rule.
 
-- `/` → 200, `lang="en"`, konten EN.
-- `/id` → 200, `lang="id"`, konten ID.
-- `/en` → 308 ke `/`.
-- `/does-not-exist` → 404 dengan UI 404 dan `lang="en"`.
-- `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `og.png`, `favicon.ico`, `apple-icon.png`, `icon.svg` → 200 dengan MIME yang benar.
-- Header keamanan dan CSP terkirim pada response produksi.
-- Tidak ada error console di `/` dan `/id` (Speed Insights tidak dimuat di luar Vercel).
+## Results
 
-### Performa dan tampilan
+| Measure | Before | After |
+|---|---|---|
+| First Load JS | 205 kB | 121 kB |
+| Contrast failures (1440px, per locale) | not measured | 0 |
+| Heading order skips | 0 | 0 |
+| Unlabelled interactive controls | 0 | 0 |
+| Horizontal overflow at 390, 768, 820, 1024 | 0 | 0 |
+| Unit tests | 6 (terminal interpreter) | 8 (content integrity) |
+| Browser tests | 7 | 11 |
+| Console errors on `/` and `/id` | 0 | 0 |
 
-- FCP lokal ±0,3 dtk desktop / ±0,2 dtk mobile.
-- LCP lokal ±1,0 dtk desktop / ±1,4 dtk mobile (headless Chromium, tanpa throttling).
-- EN/ID pada 1440 / 1024 / 820 / 390: tidak ada overflow horizontal.
-- Terminal focus outline terverifikasi `solid`, `2px`, `rgb(86, 156, 214)`.
-- Nav active state terverifikasi untuk `projects`, `stack`, `about`, dan `contact`.
+The first audit run after the rebuild found 78 contrast failures. The muted token resolved to 3.56:1, below the 4.5:1 floor for text under 18.66px. I darkened `--muted` and `--faint` and lifted every 10px label to 11px, then re-ran the audit until it reported zero. That number is in the table because it was measured, and the fix is why it is now zero.
 
----
+## Honest limitations
 
-## 4. Residual risk dan rekomendasi berikutnya
+- The project visuals are gone rather than replaced. There are no real screenshots in the repository, and a fabricated one would misrepresent the products. Adding two screenshots per featured project is the single highest-value remaining improvement.
+- The site is light-only by design. It presents itself as a printed dossier, so a dark mode is not a toggled theme but a different document. That is a deliberate constraint, not an oversight.
+- Contrast was measured programmatically against computed styles. It is not a substitute for a screen reader pass, which I did not run.
+- Browser testing covers Chromium only. Safari and Firefox are untested.
+- Dev-only advisories remain in the Tailwind 3 and ESLint 8 toolchain. They are build-time dependencies and do not enter the shipped bundle. Fixing them means Tailwind 4 and ESLint 9, which is a separate migration. `npm audit --omit=dev` reports zero.
 
-### Risiko yang tersisa
+## Dependency note
 
-1. **Dev dependency audit**: 9 temuan high/moderate di Tailwind 3 / ESLint 8. Bersifat build-time. Perbaikan memerlukan Tailwind CSS 4 dan/atau ESLint 9; jangan lakukan lewat `npm audit fix --force`.
-2. **CSP memakai `'unsafe-inline'`**: dibutuhkan untuk hydration Next dan inline style. Tidak ada HTML dari pengguna, form, atau embed, sehingga permukaan serangan kecil. Nonce-based CSP memerlukan rendering dinamis dan belum diperlukan.
-3. **ESLint tetap versi 8**: script `lint` sudah memakai ESLint CLI (bukan `next lint`), tetapi upgrade ke ESLint 9 dibutuhkan bersama Next 16. Saat ini lint bersih tanpa warning.
-4. **Next 15.5.28, bukan Next 16**: semua advisory critical/high Next sudah teratasi dan audit produksi 0. Next 16 memerlukan ESLint 9 dan perubahan mayor lain; belum ada kebutuhan mendesak.
-5. **Screenshot proyek belum ada**: visual saat ini adalah SVG diagnostik yang jujur. Screenshot asli akan menaikkan kredibilitas portfolio.
-6. **Pengukuran performa lokal**: LCP di atas bukan Lighthouse dengan throttling. Jalankan Lighthouse di deployment final untuk angka Core Web Vitals resmi.
-7. **Metadata URL fallback**: tanpa `NEXT_PUBLIC_SITE_URL`, build lokal memakai `http://localhost:3000`. Set variabel tersebut sebelum build produksi.
-
-### Rekomendasi opsional
-
-1. Tambah 1–2 screenshot asli per proyek dengan `alt` deskriptif.
-2. Tambah metrik dampak yang terverifikasi (jumlah device, akurasi model, latency), bukan angka estimasi.
-3. Tautkan demo/live URL jika tersedia.
-4. Migrasi Tailwind 4 + ESLint 9 secara terpisah, lalu hapus override PostCSS bila sudah tidak diperlukan.
-5. Pertimbangkan upgrade Next 16 setelah migrasi toolchain, bukan sebagai bagian dari perbaikan audit ini.
-
----
-
-## 5. Catatan implementasi
-
-### Routing dan i18n
-
-- `/` adalah URL publik EN. `middleware.ts` me-rewrite ke `/en` tanpa mengubah address bar.
-- `/id` adalah route nyata dan di-prerender.
-- `/en` diarahkan permanen ke `/` lewat `next.config.mjs`.
-- `LanguageProvider` menerima `initialLocale` dari route; `localStorage` mencatat preferensi terakhir, tetapi tidak menimpa route.
-- Semua metadata, canonical, dan `hreflang` dibangun di server melalui `lib/site.ts`.
-
-### Keamanan
-
-- `next.config.mjs` menetapkan header keamanan untuk semua route.
-- CSP hanya aktif saat `NODE_ENV=production`.
-- `@vercel/speed-insights` dirender hanya jika `process.env.VERCEL` tersedia.
-- `poweredByHeader: false`.
-- `overrides.next.postcss` menambal PostCSS internal Next tanpa mengubah API Next.
-
-### Testing
-
-- `lib/terminal.test.ts` menguji `help`, `whoami`, `ls projects`, `cat projects/<slug>`, command tidak dikenal, normalisasi whitespace, dan easter egg `barca`.
-- `e2e/smoke.spec.ts` menguji route, metadata, language toggle, terminal, focus trap, overflow, robots, dan sitemap.
-- CI menjalankan lint, typecheck, unit test, build, dan Playwright pada Node 20.
-
----
-
-## 6. Limitasi audit
-
-- Audit ini berbasis kode dan render headless, bukan Lighthouse/axe penuh atau pengujian screen reader manual.
-- Skor bersifat kualitatif dan dikalibrasi untuk portfolio personal.
-- Pengujian browser dilakukan di Chromium; Safari/Firefox belum diuji.
-- 404 mencatat satu error resource 404 di console; itu adalah status dokumen yang diminta, bukan error aplikasi.
-- Temuan dev dependency tidak memengaruhi bundle produksi, tetapi tetap perlu ditangani saat upgrade toolchain.
+During the final verification pass, `npm audit --omit=dev` reported a moderate advisory in Next.js 15.5.28 covering an SVG rejection bypass in image optimisation, HttpOnly cookie exposure on Edge runtime routes, and cross-client response injection in self-hosted deployments. The fix landed in 15.5.29, a patch release. I bumped `next` and `eslint-config-next` to 15.5.29 and re-ran typecheck, lint, unit tests, build and Playwright. All passed, and `npm audit --omit=dev` now reports zero.
